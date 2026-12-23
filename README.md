@@ -30,6 +30,6 @@ If your computer can't keep up, the page lowers its own resolution until it can.
 
 ## Credits
 
-Made by [Isaiah Bjork](https://x.com/isaiah_bjork). The scene is a recreation of [a video by greenthingsx](https://x.com/greenthingsx/status/2135344601015656575). Nothing from the video itself is in this repo.
+The scene is a recreation of [a video by greenthingsx](https://x.com/greenthingsx/status/2135344601015656575). Nothing from the video itself is in this repo.
 
 The code is MIT, so use it however you like.
