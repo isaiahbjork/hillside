@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hillside</title>
+<meta name="description" content="A grassy hill in the wind, drawn live in your browser. Drag through the grass to push it.">
+<link rel="canonical" href="https://isaiahbjork.github.io/hillside/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://isaiahbjork.github.io/hillside/">
+<meta property="og:title" content="A windy hillside you can run your hand through">
+<meta property="og:description" content="Drag through the grass to push it. Sounds best with headphones.">
+<meta property="og:image" content="https://isaiahbjork.github.io/hillside/og.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="A green hillside with pink flowers, the grass pressed flat by a gust of wind.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://isaiahbjork.github.io/hillside/og.jpg">
+<meta name="theme-color" content="#c9cdd2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23c3c8d2%22/><path d=%22M0 15Q16 12 32 19V25a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7Z%22 fill=%22%231f5a3a%22/><circle cx=%2211%22 cy=%2222%22 r=%222.6%22 fill=%22%23c884b4%22/></svg>">
+<style>
+html,body{margin:0;height:100%;background:#0a2a2a;overflow:hidden;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none}
+body.idle{cursor:none}
+#snd{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));padding:10px 12px;margin:-10px -12px;border:0;background:none;color:#fff;font:500 13px/1 ui-sans-serif,-apple-system,"Helvetica Neue",sans-serif;opacity:.78;transition:opacity .6s;cursor:pointer;text-shadow:0 1px 8px #0127}
+#snd:hover,#snd:focus-visible{opacity:1}
+#snd:focus-visible{outline:1.5px solid #fff;outline-offset:-4px;border-radius:8px}
+body.idle.on #snd{opacity:0}
+#no{position:fixed;inset:0;display:none;place-items:center;color:#dfe;font:15px/1.5 -apple-system,sans-serif;text-align:center;padding:24px}
+</style>
+<canvas id="c" aria-label="A grassy hillside with pink flowers, moving in the wind. Move the pointer to push the grass."></canvas>
+<button id="snd" type="button">Click anywhere for sound</button>
+<div id="no">This needs WebGL 2, which this browser doesn't have turned on.</div>
+<script src="wind.js"></script>
+<script src="shaders.js"></script>
+<script src="field.js"></script>
+</html>
