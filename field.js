@@ -162,15 +162,18 @@
   addEventListener('pointermove', move); addEventListener('pointerdown', e => { hand.last = null; move(e); });
   addEventListener('pointerup', e => { if (e.pointerType === 'touch') hand.seen = false; }); document.addEventListener('pointerleave', () => { hand.seen = false; });
 
-  // Sound: browsers only allow it after a click
-  let ctx, sound, on = false;
+  // Sound: browsers only allow it after a click or a touch
+  let ctx, sound, on = false; const hint = matchMedia('(hover: none)').matches ? 'Tap anywhere for sound' : 'Click anywhere for sound';
+  const label = () => { const live = on && ctx.state === 'running'; btn.textContent = live ? 'Sound on' : on || !ctx ? hint : 'Sound off'; btn.setAttribute('aria-pressed', live); document.body.classList.toggle('on', live); };
   const toggle = v => {
-    on = v; if (on && !ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); sound = makeSound(ctx); }
+    on = v; if (on && !ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); sound = makeSound(ctx); ctx.onstatechange = label; }
     if (on) { ctx.resume(); sound.volume(.9, 2.6); } else sound?.volume(0, .5);
-    btn.textContent = on ? 'Sound on' : 'Sound off'; btn.setAttribute('aria-pressed', on); document.body.classList.toggle('on', on);
+    label();
   };
-  if (matchMedia('(hover: none)').matches) btn.textContent = 'Tap anywhere for sound';
-  btn.addEventListener('click', e => { e.stopPropagation(); toggle(!on); }); canvas.addEventListener('click', () => { if (!on && !ctx) toggle(true); });
+  const start = () => { if (!ctx) toggle(true); else if (on && ctx.state !== 'running') ctx.resume(); };
+  label();
+  btn.addEventListener('click', e => { e.stopPropagation(); if (on && ctx.state !== 'running') ctx.resume(); else toggle(!on); });
+  canvas.addEventListener('click', start); canvas.addEventListener('touchend', start, { passive: true }); // a drag counts too
 
   let dirty = false; resize(); addEventListener('resize', () => { dirty = true; });
   for (let i = 0; i < 180; i++) { simulate(1 / 60); time += 1 / 60; } // let the grass settle into the wind first
@@ -185,7 +188,7 @@
     if (dirty) { dirty = false; resize(); } // resizing wipes the canvas, so only ever do it right before drawing
     step(dt); draw(dt);
     if (sound && on && now - tick > 45) { tick = now; sound.update(time, { x: hand.last ? hand.last[0] : 0, z: hand.last ? hand.last[1] : 3, near: hand.near, speed: hand.speed }); }
-    if (++seen > 60 && raw < .2) { slow += raw > .0215 ? 1 : -1; slow = Math.max(0, slow); if (slow > 45 && scale > .55) { scale *= .86; slow = 0; seen = 0; dirty = true; } }
+    if (++seen > (raw > .05 ? 12 : 60) && raw < 1) { slow += raw > .0215 ? Math.min(8, Math.floor(raw / .0215)) : -1; slow = Math.max(0, slow); if (slow > 45 && scale > .55) { scale *= .86; slow = 0; seen = 0; dirty = true; } }
     requestAnimationFrame(loop);
   };
   document.addEventListener('visibilitychange', () => { then = performance.now(); if (ctx && on) document.hidden ? ctx.suspend() : ctx.resume(); });
